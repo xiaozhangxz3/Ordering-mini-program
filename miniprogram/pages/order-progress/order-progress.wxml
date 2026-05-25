@@ -1,0 +1,51 @@
+<view class="page">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-skeleton">
+    <view class="skeleton-card"></view>
+    <view class="skeleton-card"></view>
+  </view>
+
+  <block wx:else>
+    <!-- 订单摘要 -->
+    <view class="summary-card">
+      <view class="summary-row">
+        <text class="summary-label">商品</text>
+        <text class="summary-value">{{order.productName}} {{order.skuName}} × {{order.quantity}}</text>
+      </view>
+      <view class="summary-row">
+        <text class="summary-label">金额</text>
+        <text class="summary-value" style="color:#ee0a24;">{{order.amountText}}</text>
+      </view>
+      <view class="summary-row">
+        <text class="summary-label">订单号</text>
+        <text class="summary-value">{{order.orderNo}}</text>
+      </view>
+      <view class="summary-row">
+        <text class="summary-label">提货方式</text>
+        <text class="summary-value">到店自提</text>
+      </view>
+    </view>
+
+    <!-- 进度时间线 -->
+    <view class="timeline-card">
+      <view class="timeline-title">进度追踪</view>
+      <view class="timeline">
+        <view class="tl-item" wx:for="{{progress}}" wx:key="action">
+          <view class="tl-dot tl-{{item.status}}"></view>
+          <view class="tl-line" wx:if="{{index < progress.length - 1}}"></view>
+          <view class="tl-content">
+            <text class="tl-action tl-{{item.status}}-text">{{item.action}}</text>
+            <text class="tl-time" wx:if="{{item.time}}">{{item.time}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提示 -->
+    <view class="tip-card">
+      <text class="tip-text">💡 提货时请出示订单号，如有疑问请联系客服</text>
+    </view>
+  </block>
+
+  <view style="height: 40px;"></view>
+</view>

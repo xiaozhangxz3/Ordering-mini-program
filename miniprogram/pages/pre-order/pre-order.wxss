@@ -1,0 +1,165 @@
+.page {
+  padding-bottom: 0;
+}
+
+/* 商品信息 */
+.product-row {
+  display: flex;
+  padding: 16px;
+}
+.p-img {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 8px;
+  background: #f0f0f0;
+  flex-shrink: 0;
+}
+.p-info {
+  flex: 1;
+  margin-left: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+.p-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+}
+.p-sku, .p-qty {
+  font-size: 13px;
+  color: #666;
+}
+.p-price {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ee0a24;
+}
+
+/* 表单行 */
+.form-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+}
+.form-label {
+  font-size: 14px;
+  color: #333;
+  flex-shrink: 0;
+  margin-right: 12px;
+}
+.form-value {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #666;
+}
+.form-input {
+  flex: 1;
+  text-align: right;
+  font-size: 14px;
+  color: #666;
+}
+
+/* 卡片标题 */
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  padding: 16px 16px 0;
+}
+
+/* 支付方式 */
+.payment-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  margin: 0 16px;
+  border-bottom: 1px solid #f5f5f5;
+}
+.payment-option:last-child {
+  border-bottom: none;
+  margin-bottom: 12px;
+}
+.payment-active {
+  background: #f0fff4;
+  border-radius: 8px;
+  margin: 4px 16px;
+  padding: 14px 16px;
+}
+.payment-left {
+  flex: 1;
+}
+.payment-name {
+  display: block;
+  font-size: 15px;
+  color: #333;
+  font-weight: 500;
+}
+.payment-desc {
+  display: block;
+  font-size: 12px;
+  color: #999;
+  margin-top: 2px;
+}
+.payment-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.payment-amount {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+.payment-check {
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+  text-align: center;
+  background: #07C160;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 12px;
+}
+
+/* 底部栏 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0));
+  border-top: 1px solid #eee;
+  z-index: 100;
+}
+.bar-left {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.bar-label {
+  font-size: 14px;
+  color: #333;
+}
+.bar-price {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ee0a24;
+}
+.bar-right {
+  flex-shrink: 0;
+  width: 280rpx;
+}
+.bar-right .btn-primary {
+  padding: 10px 0;
+  font-size: 15px;
+}

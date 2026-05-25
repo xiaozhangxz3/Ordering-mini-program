@@ -1,0 +1,75 @@
+<view class="page">
+  <!-- 预定商品 -->
+  <view class="card">
+    <view class="product-row">
+      <image class="p-img" src="{{product.productImage}}" mode="aspectFill" />
+      <view class="p-info">
+        <text class="p-name">{{product.productName}}</text>
+        <text class="p-sku">规格: {{product.skuName}}</text>
+        <text class="p-qty">数量: ×{{product.quantity}}</text>
+        <text class="p-price">小计: {{subtotalText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 选择提货日期 -->
+  <view class="card">
+    <view class="form-row">
+      <text class="form-label">提货日期</text>
+      <picker mode="date" value="{{estimatedDate}}" start="{{minDate}}" bindchange="onDateChange">
+        <view class="form-value">
+          <text>{{estimatedDateDisplay}}</text>
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 支付方式 -->
+  <view class="card">
+    <view class="card-title">支付方式</view>
+    <view class="payment-option {{paymentType === 1 ? 'payment-active' : ''}}" bindtap="selectPaymentType" data-type="1">
+      <view class="payment-left">
+        <text class="payment-name">全款支付</text>
+        <text class="payment-desc">一次性付清，省心省力</text>
+      </view>
+      <view class="payment-right">
+        <text class="payment-amount">{{fullPayText}}</text>
+        <text class="payment-check" wx:if="{{paymentType === 1}}">✓</text>
+      </view>
+    </view>
+    <view class="payment-option {{paymentType === 2 ? 'payment-active' : ''}}" bindtap="selectPaymentType" data-type="2">
+      <view class="payment-left">
+        <text class="payment-name">定金支付</text>
+        <text class="payment-desc">先付定金，到店付尾款</text>
+      </view>
+      <view class="payment-right">
+        <text class="payment-amount">{{depositPayText}}</text>
+        <text class="payment-check" wx:if="{{paymentType === 2}}">✓</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 备注说明 -->
+  <view class="card">
+    <view class="form-row">
+      <text class="form-label">备注</text>
+      <input class="form-input" type="text" placeholder="选填，如提货时间" value="{{remark}}" bindinput="onRemarkInput" />
+    </view>
+  </view>
+
+  <!-- 底部提交栏 -->
+  <view class="bottom-bar">
+    <view class="bar-left">
+      <text class="bar-label">合计</text>
+      <text class="bar-price">{{totalText}}</text>
+    </view>
+    <view class="bar-right">
+      <button class="btn-primary" bindtap="onSubmit" disabled="{{submitting}}">
+        {{submitting ? '提交中...' : '提交预定并支付'}}
+      </button>
+    </view>
+  </view>
+
+  <view style="height: 120px;"></view>
+</view>

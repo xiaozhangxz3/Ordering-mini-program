@@ -1,0 +1,13 @@
+{
+  "name": "ordering-server",
+  "version": "1.0.0",
+  "description": "本地数据服务层 - 管理后台 + 小程序共用",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "cors": "^2.8.5"
+  }
+}

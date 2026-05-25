@@ -1,0 +1,31 @@
+<view class="page">
+  <!-- 左侧分类导航 -->
+  <scroll-view class="left-nav" scroll-y="{{true}}" scroll-into-view="cat-{{currentIndex}}">
+    <view class="nav-item {{currentIndex === index ? 'nav-active' : ''}}" wx:for="{{categories}}" wx:key="id" data-index="{{index}}" bindtap="switchCategory" id="cat-{{index}}">
+      <view class="nav-indicator" wx:if="{{currentIndex === index}}"></view>
+      <text class="nav-text">{{item.name}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- 右侧商品列表 -->
+  <scroll-view class="right-content" scroll-y="{{true}}" bindscrolltolower="onReachBottom">
+    <view class="content-header" wx:if="{{currentCategory}}">
+      <text class="content-title">{{currentCategory.name}}</text>
+    </view>
+
+    <view class="product-grid">
+      <view class="product-item" wx:for="{{products}}" wx:key="id" bindtap="onProductTap" data-id="{{item.id}}">
+        <image class="product-img" src="{{item.coverImage}}" mode="aspectFill" />
+        <text class="product-name">{{item.name}}</text>
+        <text class="product-price">{{item.priceText}}</text>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{products.length === 0 && !loading}}">
+      <text>该分类暂无商品</text>
+    </view>
+
+    <view class="load-more" wx:if="{{!hasMore && products.length > 0}}">—— 没有更多了 ——</view>
+  </scroll-view>
+</view>

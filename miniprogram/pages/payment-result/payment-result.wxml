@@ -1,0 +1,16 @@
+<view class="page">
+  <view class="result-wrap">
+    <view wx:if="{{success}}" class="result-icon success">✓</view>
+    <view wx:else class="result-icon fail">✕</view>
+    <text class="result-title">{{success ? '预定成功' : '支付失败'}}</text>
+    <text class="result-desc" wx:if="{{success}}">已支付 {{amountText}}，到店提货时出示订单号</text>
+    <text class="result-desc" wx:else>支付未完成，请重新尝试</text>
+    <text class="result-order" wx:if="{{orderNo}}">订单号: {{orderNo}}</text>
+
+    <view class="result-actions">
+      <button class="btn-primary" wx:if="{{success}}" bindtap="viewOrder">查看订单</button>
+      <button class="btn-primary" wx:else bindtap="goHome">返回首页</button>
+      <button class="btn-secondary" style="margin-top:12px;" bindtap="goHome">返回首页</button>
+    </view>
+  </view>
+</view>

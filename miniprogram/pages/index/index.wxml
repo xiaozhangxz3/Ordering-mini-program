@@ -1,0 +1,65 @@
+<!-- 首页 -->
+<view class="page">
+
+  <!-- 搜索入口 -->
+  <view class="search-bar" bindtap="onSearchTap">
+    <view class="search-input">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">搜索商品</text>
+    </view>
+  </view>
+
+  <!-- 轮播Banner -->
+  <swiper class="banner" indicator-dots="{{true}}" autoplay="{{true}}" interval="{{3000}}" circular="{{true}}" indicator-color="rgba(255,255,255,0.4)" indicator-active-color="#ffffff">
+    <swiper-item wx:for="{{banners}}" wx:key="id" bindtap="onBannerTap" data-url="{{item.url}}">
+      <image class="banner-img" src="{{item.image}}" mode="aspectFill" />
+    </swiper-item>
+  </swiper>
+
+  <!-- 分类快捷入口 -->
+  <view class="category-grid" wx:if="{{categories.length > 0}}">
+    <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="onCategoryTap" data-id="{{item.id}}" data-name="{{item.name}}">
+      <view class="category-icon">{{item.icon}}</view>
+      <text class="category-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 限时预售 -->
+  <view class="section" wx:if="{{presaleProducts.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">限时预售</text>
+      <text class="section-more" bindtap="onSearchTap">查看更多 ›</text>
+    </view>
+    <scroll-view class="presale-scroll" scroll-x="{{true}}" show-scrollbar="{{false}}">
+      <view class="presale-item" wx:for="{{presaleProducts}}" wx:key="id" bindtap="onProductTap" data-id="{{item.id}}">
+        <image class="presale-img" src="{{item.coverImage}}" mode="aspectFill" />
+        <text class="presale-name">{{item.name}}</text>
+        <text class="presale-price">{{item.priceText}}</text>
+        <view class="presale-progress">
+          <view class="presale-bar" style="width: {{item.soldPercent}}%"></view>
+        </view>
+        <text class="presale-sold">已售 {{item.soldPercent}}%</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 推荐商品 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">推荐商品</text>
+    </view>
+    <view class="product-list">
+      <view class="product-card" wx:for="{{recommendProducts}}" wx:key="id" bindtap="onProductTap" data-id="{{item.id}}">
+        <image class="product-img" src="{{item.coverImage}}" mode="aspectFill" />
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          <text class="product-price">{{item.priceText}}</text>
+          <text class="product-sold">已售 {{item.salesCount}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="load-more" wx:if="{{!hasMore && recommendProducts.length > 0}}">—— 没有更多了 ——</view>
+    <view class="load-more" wx:if="{{loading}}">加载中...</view>
+  </view>
+
+</view>

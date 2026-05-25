@@ -1,0 +1,16 @@
+[
+  { "id": 1, "productId": 1, "name": "6寸（2-3人）", "price": 19800, "depositPrice": 5000, "stock": 30 },
+  { "id": 2, "productId": 1, "name": "8寸（4-6人）", "price": 29800, "depositPrice": 8000, "stock": 20 },
+  { "id": 3, "productId": 2, "name": "小盒（12粒）", "price": 8800, "depositPrice": 2000, "stock": 60 },
+  { "id": 4, "productId": 2, "name": "大盒（24粒）", "price": 15800, "depositPrice": 4000, "stock": 40 },
+  { "id": 5, "productId": 3, "name": "经典款（8个装）", "price": 16800, "depositPrice": 5000, "stock": 100 },
+  { "id": 6, "productId": 3, "name": "豪华款（12个装）", "price": 26800, "depositPrice": 8000, "stock": 100 },
+  { "id": 7, "productId": 4, "name": "小盒装", "price": 6800, "depositPrice": 2000, "stock": 80 },
+  { "id": 8, "productId": 4, "name": "大盒装", "price": 11800, "depositPrice": 3000, "stock": 70 },
+  { "id": 9, "productId": 5, "name": "6个装", "price": 12800, "depositPrice": 3000, "stock": 50 },
+  { "id": 10, "productId": 5, "name": "10个装", "price": 19800, "depositPrice": 5000, "stock": 30 },
+  { "id": 11, "productId": 6, "name": "1kg装", "price": 2800, "depositPrice": 0, "stock": 150 },
+  { "id": 12, "productId": 6, "name": "2.5kg装", "price": 5800, "depositPrice": 0, "stock": 150 },
+  { "id": 13, "productId": 7, "name": "标准版", "price": 16800, "depositPrice": 5000, "stock": 25 },
+  { "id": 14, "productId": 7, "name": "豪华版", "price": 26800, "depositPrice": 8000, "stock": 15 }
+]

@@ -1,0 +1,81 @@
+<view class="page">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-skeleton">
+    <view class="skeleton-card"></view>
+    <view class="skeleton-card"></view>
+  </view>
+
+  <block wx:else>
+    <!-- 状态卡片 -->
+    <view class="status-card status-{{order.status}}">
+      <text class="status-icon" wx:if="{{order.status === 0}}">⏳</text>
+      <text class="status-icon" wx:if="{{order.status === 1}}">✅</text>
+      <text class="status-icon" wx:if="{{order.status === 2}}">👨‍🍳</text>
+      <text class="status-icon" wx:if="{{order.status === 3}}">📦</text>
+      <text class="status-icon" wx:if="{{order.status === 4}}">🎉</text>
+      <view class="status-text">
+        <text class="status-title">{{order.statusText}}</text>
+        <text class="status-desc" wx:if="{{order.estimatedDate}}">预计 {{order.estimatedDate}} 可取</text>
+      </view>
+      <view class="status-arrow" bindtap="viewProgress">查看进度 ›</view>
+    </view>
+
+    <!-- 商品信息 -->
+    <view class="section-card">
+      <view class="product-row">
+        <image class="p-img" src="{{order.productImage}}" mode="aspectFill" />
+        <view class="p-info">
+          <text class="p-name">{{order.productName}}</text>
+          <text class="p-sku">{{order.skuName}} × {{order.quantity}}</text>
+          <text class="p-price">{{order.totalText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 订单信息 -->
+    <view class="section-card">
+      <view class="info-row">
+        <text class="info-label">订单编号</text>
+        <text class="info-value selectable">{{order.orderNo}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">支付方式</text>
+        <text class="info-value">{{order.paymentType === 1 ? '全款支付' : '定金支付'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">支付金额</text>
+        <text class="info-value" style="color:#ee0a24;font-weight:600;">{{order.amountText}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">提货方式</text>
+        <text class="info-value">到店自提</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">预计可取</text>
+        <text class="info-value">{{order.estimatedDate || '待确认'}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.remark}}">
+        <text class="info-label">备注</text>
+        <text class="info-value">{{order.remark}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">创建时间</text>
+        <text class="info-value">{{order.createdAt}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.paidAt}}">
+        <text class="info-label">支付时间</text>
+        <text class="info-value">{{order.paidAt}}</text>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-section">
+      <button class="btn-secondary" bindtap="viewProgress">查看订单进度</button>
+      <button class="btn-secondary" style="margin-top:10px;" bindtap="contactService">联系客服</button>
+      <button wx:if="{{order.status === 0}}" class="btn-primary" style="margin-top:16px;" bindtap="rePay">去支付</button>
+      <button wx:if="{{order.status === 0}}" class="btn-danger" style="margin-top:10px;" bindtap="cancelOrder">取消订单</button>
+    </view>
+  </block>
+
+  <view style="height: 40px;"></view>
+</view>
